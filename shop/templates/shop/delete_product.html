@@ -1,0 +1,20 @@
+<!-- مسیر فایل: shop/templates/shop/delete_product.html -->
+{% extends 'base.html' %}
+
+{% block title %}حذف {{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-danger mb-4">آیا مطمئن هستید که می‌خواهید "{{ product.name }}" را حذف کنید؟</h2>
+
+    <div class="alert alert-warning" role="alert">
+        این عملیات غیرقابل بازگشت است و تمام اطلاعات این محصول از سیستم حذف خواهد شد.
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">بله، حذف شود</button>
+        <a href="{% url 'product_detail' product.pk %}" class="btn btn-secondary ms-2">انصراف</a>
+    </form>
+</div>
+{% endblock %}

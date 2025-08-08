@@ -1,0 +1,98 @@
+body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background-color: #f8f9fa;
+    direction: rtl;
+    color: #333;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.6rem;
+}
+
+/* تنظیمات کارت‌ها */
+.card {
+    border-radius: 10px;
+    transition: box-shadow 0.3s ease-in-out;
+    height: 420px; /* ارتفاع ثابت برای کارت‌ها */
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* تنظیمات تصویر داخل کارت */
+.card-img-top {
+    width: 100%;
+    height: 200px; /* ارتفاع ثابت تصویر */
+    object-fit: cover; /* برش مناسب تصویر بدون کشیدگی */
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+/* بخش بدنه کارت */
+.card-body {
+    flex-grow: 1; /* پر کردن فضای باقی‌مانده */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* دکمه‌ها پایین کارت */
+}
+
+/* متن توضیحات کوتاه شده */
+.card-text.text-truncate {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.btn-primary, .btn-success {
+    border-radius: 50px;
+    padding: 8px 25px;
+    font-weight: 600;
+}
+
+footer {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .card {
+        height: auto; /* در موبایل ارتفاع خودکار */
+    }
+
+    .card-img-top {
+        height: 150px; /* کاهش ارتفاع عکس در موبایل */
+    }
+}
+
+.btn-update {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-update:hover {
+    background-color: #45a049;
+}
+.product-detail-image {
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    border-radius: 10px;
+    object-fit: contain;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}

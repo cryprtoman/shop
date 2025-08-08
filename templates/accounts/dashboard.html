@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}داشبورد{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>خوش آمدید {{ user.username }}</h2>
+    <p>این صفحه فقط برای کاربران وارد شده نمایش داده می‌شود.</p>
+    <a href="{% url 'logout' %}" class="btn btn-danger">خروج</a>
+</div>
+{% endblock %}

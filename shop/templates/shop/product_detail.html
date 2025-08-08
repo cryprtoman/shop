@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}جزئیات محصول: {{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <!-- نمایش تصویر بزرگ محصول -->
+    <div class="text-center mb-4">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" class="product-detail-image" alt="{{ product.name }}">
+        {% else %}
+            <img src="https://via.placeholder.com/700x500?text=No+Image" class="product-detail-image" alt="بدون تصویر">
+        {% endif %}
+    </div>
+
+    <!-- کارت اطلاعات محصول -->
+    <div class="card p-4 shadow-sm">
+        <h2 class="card-title">{{ product.name }}</h2>
+        <p class="card-text">{{ product.description }}</p>
+        <p class="text-success fw-bold fs-4">{{ product.price }} تومان</p>
+
+        <!-- دکمه‌ها -->
+        <div class="mt-3">
+            <a href="{% url 'product_list' %}" class="btn btn-secondary">بازگشت به لیست</a>
+            <a href="{% url 'edit_product' product.pk %}" class="btn btn-warning ms-2">ویرایش</a>
+            <a href="{% url 'delete_product' product.pk %}" class="btn btn-danger ms-2">حذف</a>
+            <a href="{% url 'add_to_cart' product.id %}" class="btn btn-success ms-2">➕ افزودن به سبد خرید</a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
