@@ -2,8 +2,6 @@
 *.pyc
 *.pyo
 __pycache__/
-*.pyd
-env/
 venv/
 ENV/
 .venv/
@@ -11,9 +9,6 @@ ENV/
 # Django
 *.sqlite3
 *.log
-*.pot
-*.py[cod]
-*.mo
 db.sqlite3
 media/
 staticfiles/
@@ -25,6 +20,3 @@ staticfiles/
 # OS
 .DS_Store
 Thumbs.db
-
-# Node / npm
-node_modules/
