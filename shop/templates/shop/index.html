@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>صفحه اصلی فروشگاه – تست Dummy</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body { font-family: Tahoma, sans-serif; background: #f9f9f9; margin:0; padding:0; }
+        h1 { text-align: center; padding: 20px; color: #333; }
+
+        .products-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 10px;
+            width: 220px;
+            text-align: center;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .product-card:hover { transform: scale(1.03); }
+
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .product-card h3 { font-size: 18px; color: #333; margin: 10px 0 5px; }
+        .product-card p { font-size: 16px; color: #666; margin: 0 0 10px; }
+
+        .product-card button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .product-card button:hover { background-color: #218838; }
+
+        @media (max-width: 600px) {
+            .product-card { width: 90%; margin: 10px auto; }
+        }
+    </style>
+</head>
+<body>
+    <h1>محصولات فروشگاه – تست Dummy</h1>
+
+    {% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}صفحه اصلی فروشگاه – تست Dummy{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 style="text-align:center; margin-bottom:20px;">محصولات فروشگاه – تست Dummy</h1>
+    
+    <div class="products-container">
+        {% for product in dummy_products %}
+        <div class="product-card">
+            <img src="https://picsum.photos/200?random={{ forloop.counter }}" alt="تصویر تصادفی">
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.price }} تومان</p>
+            <form action="#" method="post">
+                {% csrf_token %}
+                <button type="submit">افزودن به سبد خرید</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+</body>
+</html>
