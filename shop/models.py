@@ -6,7 +6,7 @@ class Product(models.Model):
     description = models.TextField(blank=True)
     image = models.ImageField(upload_to='product_images/', blank=True, null=True)
    #file = models.FileField(upload_to='product_files/', blank=True, null=True)
-
+# Test push speed
 
     def __str__(self):
         return self.name
