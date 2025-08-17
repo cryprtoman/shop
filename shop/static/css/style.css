@@ -216,3 +216,49 @@ footer {
 @media (max-width: 576px){
   .card-img-top{ height:150px; }
 }
+/* ====== Product List Customization ====== */
+
+/* کارت محصول در لیست */
+.product-card {
+  transition: transform .2s ease, box-shadow .2s ease;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--card);
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+
+/* تصویر داخل کارت */
+.product-img {
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+}
+
+/* متن محصول */
+.product-card .card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.product-card .card-text {
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+/* بج قیمت */
+.product-price {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  background: var(--brand-50);
+  color: var(--brand-700);
+  border: 1px solid var(--brand-200);
+  padding: .25rem .7rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .95rem;
+}
